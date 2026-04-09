@@ -1,0 +1,9 @@
+{
+  "name": "@mergetasks/commerce",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Commerce workspace — supplier search on main API; Medusa in medusa-backend/ (see README.md)",
+  "scripts": {
+    "info": "node -e \"console.log('Read apps/commerce/README.md — npm run install:medusa && npm run dev:medusa from repo root')\""
+  }
+}

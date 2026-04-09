@@ -1,0 +1,82 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: mergetasks-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mergetasks
+      POSTGRES_PASSWORD: mergetasks
+      POSTGRES_DB: mergetasks
+    # Host 5433 avoids clash with a local Postgres already bound to :5432 (Homebrew, etc.).
+    ports:
+      - "5433:5432"
+    volumes:
+      - mergetasks_pgdata:/var/lib/postgresql/data
+      - ./docker/init-extensions.sql:/docker-entrypoint-initdb.d/10-extensions.sql:ro
+      - ./docker/20-medusa-database.sql:/docker-entrypoint-initdb.d/20-medusa-database.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mergetasks -d mergetasks"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: mergetasks-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - mergetasks_redis:/data
+    command: redis-server --appendonly yes
+
+  ai-graph:
+    build:
+      context: ./services/ai-graph
+      dockerfile: Dockerfile
+    container_name: mergetasks-ai-graph
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Host port defaults to 8088 (avoids clashes with other tools on 8000). Container still listens on 8000.
+    # Set AI_GRAPH_HOST_PORT in `.env` if 8088 is taken; LANGGRAPH_SERVICE_URL must use the same port.
+    ports:
+      - "${AI_GRAPH_HOST_PORT:-8088}:8000"
+    env_file:
+      - .env
+    environment:
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      DATABASE_URL: postgresql://mergetasks:mergetasks@postgres:5432/mergetasks
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)\"",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  # --- Optional: after `npx create-medusa-app@latest medusa-backend` under apps/commerce ---
+  # medusa:
+  #   profiles: ["commerce"]
+  #   build:
+  #     context: ./apps/commerce/medusa-backend
+  #     dockerfile: Dockerfile
+  #   container_name: mergetasks-medusa
+  #   restart: unless-stopped
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_started
+  #   ports:
+  #     - "9000:9000"
+  #   env_file:
+  #     - ./apps/commerce/medusa-backend/.env
+
+volumes:
+  mergetasks_pgdata:
+  mergetasks_redis:

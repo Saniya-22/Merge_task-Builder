@@ -1,0 +1,14 @@
+# MergeTasks Python stack — dependencies are declared in services/ai-graph/pyproject.toml.
+# This file installs that package in editable mode so `pip install -r requirements.txt`
+# pulls every runtime + dev extra. The line below is the requirement (not empty).
+#
+# Repo-root venv (use Python >=3.10, e.g. Homebrew python3.11 on macOS):
+#   python3.11 -m venv .venv && source .venv/bin/activate
+#   pip install -U pip && pip install -r requirements.txt
+#
+# Direct deps (for visibility only — edit pyproject.toml to change versions):
+#   fastapi, uvicorn[standard], langgraph, langgraph-checkpoint-postgres,
+#   langchain-openai, langchain-core, psycopg[binary], pgvector, pypdf,
+#   python-multipart, dev: httpx
+
+-e ./services/ai-graph[dev]

@@ -1,0 +1,37 @@
+# Copy to terraform.tfvars (gitignored) and adjust.
+
+aws_region     = "ca-central-1"
+project_slug   = "mergetasks"
+environment    = "dev"
+vpc_cidr       = "10.42.0.0/16"
+single_nat_gateway = true
+
+# Aurora Serverless v2
+# aurora_serverless_min_acu = 0.5
+# aurora_serverless_max_acu = 4
+
+# EKS + Fargate
+# eks_cluster_version              = "1.31"
+# k8s_namespace                    = "mergetasks"
+# enable_mergetasks_fargate_profile = true
+
+# Cognito (OIDC for app; wire IAM Identity Center / SAML IdP in console)
+# cognito_callback_urls = ["https://app.example.com/callback"]
+# cognito_logout_urls   = ["https://app.example.com"]
+# cognito_hosted_ui_domain_prefix = "" # globally unique prefix if using hosted UI
+
+# SES (leave empty to skip domain identity)
+# ses_domain = "mail.example.com"
+
+# DAM bucket name uniqueness (optional; random suffix used if empty)
+# dam_bucket_suffix = "mycompany"
+
+# CloudFront
+# cloudfront_price_class = "PriceClass_100"
+
+# Custom domain + ACM in us-east-1 (optional; extend s3_cloudfront.tf for aliases)
+# cloudfront_alias_domain   = ""
+# create_acm_certificate    = false
+
+# Logs
+# log_retention_days = 30

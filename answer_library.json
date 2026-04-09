@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "id": "lead-time",
+      "title": "Standard production & rush timelines",
+      "body": "Typical decorated apparel runs 10–15 business days from art approval. Rush programs are available for verified in-stock blanks with digitized art; surcharges apply and must be confirmed in writing before order entry.",
+      "tags": ["timeline", "rush", "production"]
+    },
+    {
+      "id": "sustainability",
+      "title": "Sustainable product positioning",
+      "body": "When clients ask for eco options, prioritize certified organic cotton, recycled PET blends, and FSC-certified retail packaging. Always cite supplier-provided certifications rather than generic green claims.",
+      "tags": ["sustainability", "compliance", "ESG"]
+    },
+    {
+      "id": "brand-safety",
+      "title": "Logo use & brand guidelines",
+      "body": "Confirm PMS colors, minimum clear space, and any trademark notices required by the brand owner. Vector art (AI/EPS/PDF) is required for screen print and embroidery; raster art may only be used for digital mockups until vectorized.",
+      "tags": ["brand", "artwork", "compliance"]
+    },
+    {
+      "id": "kitting",
+      "title": "Multi-location / drop-ship kitting",
+      "body": "For multi-site rollouts, propose a single master PO with release schedules per location. Include pick-and-pack line items, carton labeling spec, and a single point of contact for address changes.",
+      "tags": ["fulfillment", "logistics", "kitting"]
+    },
+    {
+      "id": "budget-tiers",
+      "title": "Good / better / best merchandising",
+      "body": "Structure proposals into three tiers: entry (high volume, lower unit cost), core (balanced quality and price), and premium (retail-grade or limited editions). Avoid quoting exact prices until supplier quotes are attached.",
+      "tags": ["pricing", "structure", "tiers"]
+    },
+    {
+      "id": "events",
+      "title": "Conference & trade-show kits",
+      "body": "Bundle lanyards, tote bags, drinkware, and a hero premium with consistent decoration method across SKUs. Note in-hand dates relative to move-in; flag air-freight risk explicitly.",
+      "tags": ["events", "conference", "tradeshow"]
+    }
+  ]
+}
